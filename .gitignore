@@ -1,0 +1,46 @@
+# バイナリ・ビルド成果物
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+*.out
+go-menu-bff
+
+# テスト
+*.test
+*.prof
+coverage.out
+coverage.html
+
+# 依存関係
+vendor/
+
+# 環境変数・シークレット
+.env
+.env.*
+!.env.example
+
+# IDE・エディタ
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# OS生成ファイル
+.DS_Store
+.DS_Store?
+._*
+Thumbs.db
+
+# デバッグ
+debug
+__debug_bin*
+
+# ログ
+*.log
+
+# 一時ファイル
+tmp/
+temp/

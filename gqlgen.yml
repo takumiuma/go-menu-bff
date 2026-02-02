@@ -1,0 +1,42 @@
+# gqlgen 設定ファイル
+# https://gqlgen.com/config/
+
+# スキーマファイルのパス
+schema:
+  - graph/*.graphqls
+
+# 生成されるコードの出力先
+exec:
+  filename: graph/generated.go
+  package: graph
+
+# モデルの設定
+model:
+  filename: graph/model/models_gen.go
+  package: model
+
+# リゾルバの設定
+resolver:
+  layout: follow-schema
+  dir: graph
+  package: graph
+  filename_template: "{name}.resolvers.go"
+
+# 自動バインド
+autobind:
+  - go-menu-bff/graph/model
+
+# モデルの設定
+models:
+  ID:
+    model:
+      - github.com/99designs/gqlgen/graphql.ID
+      - github.com/99designs/gqlgen/graphql.IntID
+  Int:
+    model:
+      - github.com/99designs/gqlgen/graphql.Int
+      - github.com/99designs/gqlgen/graphql.Int32
+      - github.com/99designs/gqlgen/graphql.Int64
+  Time:
+    model:
+      - github.com/99designs/gqlgen/graphql.Time

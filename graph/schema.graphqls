@@ -1,0 +1,153 @@
+# GraphQL スキーマ定義
+# go-menu API の BFF (Backend for Frontend)
+
+# ===========================================
+# スカラー型
+# ===========================================
+
+scalar Time
+
+# ===========================================
+# 型定義
+# ===========================================
+
+# メニュー情報
+type Menu {
+  menuId: ID!
+  menuName: String!
+  genreIds: [Int!]!
+  categoryIds: [Int!]!
+}
+
+# お気に入り情報
+type Favorite {
+  favoriteId: ID!
+  menuId: Int!
+  userId: Int!
+  createdAt: Time
+}
+
+# ユーザー情報
+type User {
+  userId: ID!
+  auth0Sub: String!
+  createdAt: Time
+  updatedAt: Time
+}
+
+# ===========================================
+# 入力型
+# ===========================================
+
+# メニュー作成入力
+input CreateMenuInput {
+  menuName: String!
+  genreIds: [Int!]
+  categoryIds: [Int!]
+}
+
+# メニュー更新入力
+input UpdateMenuInput {
+  menuName: String!
+  genreIds: [Int!]
+  categoryIds: [Int!]
+}
+
+# ジャンル関連更新入力
+input UpdateGenreRelationsInput {
+  genreIds: [Int!]!
+}
+
+# カテゴリ関連更新入力
+input UpdateCategoryRelationsInput {
+  categoryIds: [Int!]!
+}
+
+# お気に入り追加入力
+input AddFavoriteInput {
+  menuId: Int!
+}
+
+# ユーザー作成入力
+input CreateUserInput {
+  auth0Sub: String!
+}
+
+# ===========================================
+# レスポンス型
+# ===========================================
+
+# メニュー一覧レスポンス
+type MenusResponse {
+  menus: [Menu!]!
+}
+
+# メニューレスポンス
+type MenuResponse {
+  menu: Menu!
+}
+
+# お気に入り一覧レスポンス
+type FavoritesResponse {
+  favorites: [Favorite!]!
+}
+
+# お気に入りレスポンス
+type FavoriteResponse {
+  favorite: Favorite!
+}
+
+# ユーザーレスポンス
+type UserResponse {
+  user: User!
+}
+
+# 削除レスポンス
+type DeleteResponse {
+  success: Boolean!
+}
+
+# ===========================================
+# クエリ
+# ===========================================
+
+type Query {
+  # メニュー一覧を取得
+  menus: MenusResponse!
+  
+  # メニューをIDで取得
+  menu(menuId: ID!): Menu
+  
+  # お気に入り一覧を取得（認証が必要）
+  favorites: FavoritesResponse!
+}
+
+# ===========================================
+# ミューテーション
+# ===========================================
+
+type Mutation {
+  # メニューを作成
+  createMenu(input: CreateMenuInput!): MenuResponse!
+  
+  # メニューを更新
+  updateMenu(menuId: ID!, input: UpdateMenuInput!): MenuResponse!
+  
+  # メニューを削除
+  deleteMenu(menuId: ID!): DeleteResponse!
+  
+  # ジャンル関連を更新
+  updateGenreRelations(menuId: ID!, input: UpdateGenreRelationsInput!): MenuResponse!
+  
+  # カテゴリ関連を更新
+  updateCategoryRelations(menuId: ID!, input: UpdateCategoryRelationsInput!): MenuResponse!
+  
+  # お気に入りを追加（認証が必要）
+  addFavorite(input: AddFavoriteInput!): FavoriteResponse!
+  
+  # お気に入りを削除（認証が必要）
+  removeFavorite(favoriteId: ID!): DeleteResponse!
+  
+  # ユーザーを作成または取得
+  createUser(input: CreateUserInput!): UserResponse!
+}
