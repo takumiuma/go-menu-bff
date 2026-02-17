@@ -53,7 +53,32 @@ func (r *mutationResolver) CreateUser(ctx context.Context, input model.CreateUse
 
 // Menus is the resolver for the menus field.
 func (r *queryResolver) Menus(ctx context.Context) (*model.MenusResponse, error) {
-	panic(fmt.Errorf("not implemented: Menus - menus"))
+	menusResp, err := r.MenuClient.GetMenus()
+	if err != nil {
+		return nil, fmt.Errorf("failed to get menus from backend api: %w", err)
+	}
+
+	menus := make([]*model.Menu, 0, len(menusResp.Menus))
+	for _, m := range menusResp.Menus {
+		genreIDs := make([]int, 0, len(m.GenreIDs))
+		for _, genreID := range m.GenreIDs {
+			genreIDs = append(genreIDs, int(genreID))
+		}
+
+		categoryIDs := make([]int, 0, len(m.CategoryIDs))
+		for _, categoryID := range m.CategoryIDs {
+			categoryIDs = append(categoryIDs, int(categoryID))
+		}
+
+		menus = append(menus, &model.Menu{
+			MenuID:      fmt.Sprint(m.MenuID),
+			MenuName:    m.MenuName,
+			GenreIDs:    genreIDs,
+			CategoryIDs: categoryIDs,
+		})
+	}
+
+	return &model.MenusResponse{Menus: menus}, nil
 }
 
 // Menu is the resolver for the menu field.
